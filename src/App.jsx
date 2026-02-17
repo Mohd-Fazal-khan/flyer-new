@@ -2002,14 +2002,36 @@ const ProductDetectionViewer = () => {
                         </div>
                       )}
 
+                      {/* Bounding box details from Roboflow (raw detection values) */}
+                      {selectedProduct && (
+                        <div className="mb-4 p-3 bg-gray-50 rounded border border-gray-200 text-sm">
+                          <h4 className="font-semibold text-gray-800 mb-1">Bounding Box (Roboflow coords)</h4>
+                          <div className="text-gray-700">
+                            <p>X: {Math.round(selectedProduct.x)}</p>
+                            <p>Y: {Math.round(selectedProduct.y)}</p>
+                            <p>Width: {Math.round(selectedProduct.width)}</p>
+                            <p>Height: {Math.round(selectedProduct.height)}</p>
+                          </div>
+                        </div>
+                      )}
+
                       {/* Cropped Image before upscaling */}
                       {croppedImage && (
-                        <div className="mb-4 flex justify-center">
+                        <div className="mb-4 flex flex-col items-center gap-2">
                           <img
                             src={croppedImage}
                             alt={`Product ${selectedProduct.position} - Cropped`}
                             className="rounded-lg border border-gray-300 w-full sm:max-w-[250px] md:max-w-[350px] lg:max-w-[400px] object-contain bg-white"
                           />
+                          <div className="flex gap-2">
+                            <a
+                              href={croppedImage}
+                              download={`product-${selectedProduct.position}-cropped.png`}
+                              className="px-3 py-1 bg-blue-600 text-white rounded hover:bg-blue-700 transition-colors text-sm"
+                            >
+                              Download Cropped
+                            </a>
+                          </div>
                         </div>
                       )}
                       {/* Upscaled & background removed image */}
@@ -2021,12 +2043,21 @@ const ProductDetectionViewer = () => {
                           </div>
                         </div>
                       ) : upscaledImage ? (
-                        <div className="mb-4 flex justify-center">
+                        <div className="mb-4 flex flex-col items-center gap-2">
                           <img
                             src={upscaledImage}
                             alt={`Product ${selectedProduct.position} - Upscaled & BG Removed`}
                             className="rounded-lg border border-gray-300 w-full sm:max-w-[250px] md:max-w-[350px] lg:max-w-[400px] object-contain bg-white"
                           />
+                          <div className="flex gap-2">
+                            <a
+                              href={upscaledImage}
+                              download={`product-${selectedProduct.position}-upscaled.png`}
+                              className="px-3 py-1 bg-green-600 text-white rounded hover:bg-green-700 transition-colors text-sm"
+                            >
+                              Download Upscaled
+                            </a>
+                          </div>
                         </div>
                       ) : null}
                     </div>
